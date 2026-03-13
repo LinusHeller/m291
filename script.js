@@ -61,7 +61,7 @@ function jump() {
   if (gameRunning && !mexican.classList.contains("jump-animation")) {
     mexican.classList.add("jump-animation");
     
-    // WICHTIG: Hier muss exakt dieselbe Zeit stehen wie im CSS (1.2s = 1200ms)
+    // WICHTIG: Hier muss exakt dieselbe Zeit stehen wie im CSS (0.7s = 700ms)
     setTimeout(() => {
         mexican.classList.remove("jump-animation");
     }, 700); 
