@@ -4,8 +4,8 @@ body {
 }
 
 body {
-  /* (1) Verwenden Sie display und flex-direction */
-
+display: flex;
+flex-direction: column;
 }
 
 .header,
@@ -16,7 +16,12 @@ body {
 }
 
 .content {
-  /* (2) Verwenden Sie flex-grow  */
+flex-grow: 1;
+background-color: #f7f7f7;
+padding: 30px;
+}
 
-  background-color: #f7f7f7;
+
+@media (min-width: 768px) {
+    
 }
