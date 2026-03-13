@@ -1,0 +1,22 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+}
+
+body {
+  /* (1) Verwenden Sie display und flex-direction */
+
+}
+
+.header,
+.footer {
+  height: 50px;
+  color: #ffffff;
+  background-color: #2487c6;
+}
+
+.content {
+  /* (2) Verwenden Sie flex-grow  */
+
+  background-color: #f7f7f7;
+}
