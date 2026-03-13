@@ -1,0 +1,79 @@
+/* --- Basis-Styling --- */
+body { margin: 0; background-color: #222; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; color: white; }
+
+#score { font-family: 'Arial', sans-serif; font-size: 2rem; margin: 10px 0; }
+
+/* --- Spielfeld-Layout --- */
+#game {
+    width: 600px; height: 300px;
+    border: 4px solid #333;
+    position: relative;
+    overflow: hidden;
+    background: url("https://img.freepik.com/premium-vector/ai-generated-american-mexican-8bit-pixel-art-desert-landscape-with-mountains-cactuses-game-level-vector-background-western-canyon-valley-mountains-with-sand-cactus-arizona-desert_8071-54891.jpg") repeat-x;
+    background-size: cover;
+    animation: scrollBackground 10s linear infinite;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+@keyframes scrollBackground {
+    from { background-position: 0 0; }
+    to { background-position: -600px 0; }
+}
+
+/* --- Start-Button --- */
+#start-btn {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    padding: 15px 30px; font-size: 20px; font-weight: bold;
+    background-color: #ffcc00; border: none; border-radius: 8px;
+    cursor: pointer; z-index: 10; transition: transform 0.2s;
+}
+#start-btn:hover { transform: translate(-50%, -50%) scale(1.1); }
+
+.hidden { display: none !important; }
+
+/* --- Spielfiguren --- */
+#mexican, #trump {
+    width: 75px; height: 75px;
+    position: absolute; bottom: 0;
+    background-size: contain; background-repeat: no-repeat;
+}
+
+#mexican {
+    left: 20px;
+    background-image: url("https://cdn-icons-png.flaticon.com/512/1598/1598095.png");
+    transition: filter 0.2s;
+}
+
+#trump {
+    left: 600px;
+    background-image: url("https://pixel.art.blog/wp-content/uploads/2016/12/donaldtrump.png?w=924");
+    animation: trump-move 1.5s infinite linear;
+}
+
+/* --- Animationen --- */
+
+/* Bewegung Trump */
+@keyframes trump-move { 0% { left: 600px; } 100% { left: -75px; } }
+
+/* Eine "Ease-Out"-Kurve, die physikalisch realistischer wirkt */
+.jump-animation {
+    /* 1 Sekunde Dauer, aber mit einer sehr aggressiven Kurve */
+    animation: jump 0.7s cubic-bezier(0.2, 0.0, 0.4, 0.0) forwards;
+}
+
+@keyframes jump {
+    0%   { bottom: 0; }
+    50%  { bottom: 200px; } /* Der Scheitelpunkt: Kein Verweilen! */
+    100% { bottom: 0; }
+}
+
+/* Treffer-Effekt */
+.hit-effect {
+    animation: hit-push 0.5s ease-out;
+    filter: grayscale(1) brightness(0.5);
+}
+@keyframes hit-push {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-20px); }
+    100% { transform: translateX(0); }
+}
