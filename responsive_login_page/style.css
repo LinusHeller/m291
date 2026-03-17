@@ -1,27 +1,126 @@
 body {
   min-height: 100vh;
   margin: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  /* Beige Hintergrund mit Verlauf */
+  background: linear-gradient(to right, #f5f1ea, #e8dfd3, #f5f1ea);
+
+  font-family: 'Playfair Display', serif;
 }
 
-body {
-display: flex;
-flex-direction: column;
-}
-
+/* HEADER & FOOTER */
 .header,
 .footer {
   height: 50px;
   color: #ffffff;
-  background-color: #2487c6;
+  background-color: #7b1e2b; /* Weinrot */
+
+  display: flex;
+  align-items: center;
+  padding-left: 15px;
 }
 
+/* CONTENT */
 .content {
-flex-grow: 1;
-background-color: #f7f7f7;
-padding: 30px;
+  flex-grow: 1;
+  background-color: #f8f5f0;
+
+  display: flex;
+  justify-content: center;
+
+  padding: 20px;
 }
 
+/* WRAPPER */
+.wrapper {
+  max-width: 600px;
+  width: 100%;
+}
+
+/* LOGIN BOX */
+.login-box {
+  width: 300px;
+  margin: 0 auto 30px auto;
+
+  padding: 25px;
+  border: 2px solid #7b1e2b;
+  border-radius: 18px;
+  background-color: #fffaf5;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* TITLE */
+.login-box h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+/* FORM */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* INPUTS */
+input {
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+
+  font-family: inherit;
+}
+
+/* BUTTON */
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 25px;
+
+  background-color: #7b1e2b;
+  color: white;
+
+  cursor: pointer;
+  transition: 0.3s;
+
+  font-family: inherit;
+}
+
+/* HOVER */
+button:hover {
+  background-color: #5a1520;
+  transform: scale(1.05);
+}
+
+/* TEXT */
+p {
+  color: #333;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 767px) {
+  .content {
+    padding: 15px;
+  }
+
+  .wrapper {
+    max-width: 100%;
+  }
+}
 
 @media (min-width: 768px) {
-    
+  .wrapper {
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .wrapper {
+    max-width: 800px;
+  }
 }
